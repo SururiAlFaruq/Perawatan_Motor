@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#111114" />
+  <meta name="theme-color" content="#091812" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>CB150R — Garage Logbook</title>
@@ -12,56 +12,64 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* DEFAULT: NIKA GOLD */
+    /* DEFAULT: DEEP FOREST GRADIENT + WARM BRASS & LIME */
     :root {
-      --bg-base: #111114;
-      --bg-surface: #18181C;
-      --bg-elevated: #212127;
-      --border-subtle: #2B2B33;
-      --border-strong: #3F3F4B;
-      --text-primary: #F8FAFC;
-      --text-secondary: #B4B4BE;
-      --text-muted: #787884;
-      --accent: #FACC15;
-      --accent-ink: #111114;
-      --accent-dim: rgba(250, 204, 21, 0.12);
-      --accent-border: rgba(250, 204, 21, 0.4);
-      --danger: #EF4444;
+      --bg-grad: linear-gradient(155deg, #07120D 0%, #0C2218 48%, #112D20 100%);
+      --surface-grad: linear-gradient(160deg, rgba(16, 42, 30, 0.92) 0%, rgba(11, 29, 21, 0.96) 100%);
+      --elevated-grad: linear-gradient(145deg, rgba(24, 61, 44, 0.95) 0%, rgba(15, 39, 28, 0.95) 100%);
+      --bg-solid: #0A1B13;
+      --border-subtle: rgba(132, 204, 22, 0.2);
+      --border-strong: rgba(234, 179, 8, 0.45);
+      --text-primary: #F2FBF5;
+      --text-secondary: #B7D4C3;
+      --text-muted: #769C86;
+      --accent: #EAB308;
+      --accent-secondary: #84CC16;
+      --accent-ink: #08130D;
+      --accent-dim: rgba(234, 179, 8, 0.16);
+      --lime-dim: rgba(132, 204, 22, 0.16);
+      --danger: #F87171;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --sidebar-w: 235px;
     }
 
-    /* TEMA 2: CRIMSON RUST */
-    body[data-theme="crimson"] {
-      --bg-base: #101012;
-      --bg-surface: #17171B;
-      --bg-elevated: #202026;
-      --border-subtle: #2C2C34;
-      --border-strong: #42424E;
-      --text-primary: #F4F4F6;
-      --text-secondary: #B2B2BC;
-      --text-muted: #767682;
-      --accent: #E11D48;
-      --accent-ink: #FFFFFF;
-      --accent-dim: rgba(225, 29, 72, 0.14);
-      --accent-border: rgba(225, 29, 72, 0.45);
+    /* TEMA 2: EMERALD & CORAL SUNSET */
+    body[data-theme="emerald-coral"] {
+      --bg-grad: linear-gradient(150deg, #071815 0%, #0B2B24 52%, #172722 100%);
+      --surface-grad: linear-gradient(160deg, rgba(14, 46, 39, 0.92) 0%, rgba(10, 31, 27, 0.96) 100%);
+      --elevated-grad: linear-gradient(145deg, rgba(22, 68, 58, 0.95) 0%, rgba(15, 42, 36, 0.95) 100%);
+      --bg-solid: #091E1A;
+      --border-subtle: rgba(45, 212, 191, 0.22);
+      --border-strong: rgba(251, 113, 133, 0.5);
+      --text-primary: #F0FDF9;
+      --text-secondary: #B2DDD3;
+      --text-muted: #6EA397;
+      --accent: #FB7185;
+      --accent-secondary: #2DD4BF;
+      --accent-ink: #12090D;
+      --accent-dim: rgba(251, 113, 133, 0.16);
+      --lime-dim: rgba(45, 212, 191, 0.16);
+      --danger: #EF4444;
     }
 
-    /* TEMA 3: MIDNIGHT SKY */
-    body[data-theme="sky"] {
-      --bg-base: #0E1522;
-      --bg-surface: #141E30;
-      --bg-elevated: #1B2840;
-      --border-subtle: #263754;
-      --border-strong: #374F78;
-      --text-primary: #F1F5F9;
-      --text-secondary: #A5B8D4;
-      --text-muted: #6C82A3;
-      --accent: #38BDF8;
-      --accent-ink: #0A1220;
-      --accent-dim: rgba(56, 189, 248, 0.13);
-      --accent-border: rgba(56, 189, 248, 0.42);
+    /* TEMA 3: MOSS & AMBER GOLD */
+    body[data-theme="moss-amber"] {
+      --bg-grad: linear-gradient(160deg, #0E160A 0%, #192611 50%, #24230F 100%);
+      --surface-grad: linear-gradient(160deg, rgba(29, 44, 19, 0.92) 0%, rgba(19, 30, 13, 0.96) 100%);
+      --elevated-grad: linear-gradient(145deg, rgba(42, 63, 27, 0.95) 0%, rgba(28, 42, 18, 0.95) 100%);
+      --bg-solid: #131E0D;
+      --border-subtle: rgba(163, 230, 53, 0.24);
+      --border-strong: rgba(245, 158, 11, 0.5);
+      --text-primary: #F7FEE7;
+      --text-secondary: #CBDFA3;
+      --text-muted: #8BA363;
+      --accent: #F59E0B;
+      --accent-secondary: #A3E635;
+      --accent-ink: #140E03;
+      --accent-dim: rgba(245, 158, 11, 0.16);
+      --lime-dim: rgba(163, 230, 53, 0.16);
+      --danger: #EF4444;
     }
 
     * {
@@ -72,13 +80,13 @@
     }
 
     body {
-      background-color: var(--bg-base);
+      background: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text-primary);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .mono {
@@ -92,7 +100,7 @@
     #lockScreen {
       position: fixed;
       inset: 0;
-      background: var(--bg-base);
+      background: var(--bg-grad);
       z-index: 999;
       display: flex;
       align-items: center;
@@ -102,8 +110,8 @@
 
     .lock-box {
       width: 100%;
-      max-width: 344px;
-      background: var(--bg-surface);
+      max-width: 348px;
+      background: var(--surface-grad);
       border: 1px solid var(--border-subtle);
       border-top: 3px solid var(--accent);
       padding: 26px 22px;
@@ -118,7 +126,7 @@
     .lock-code {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--accent);
+      color: var(--accent-secondary);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -146,7 +154,7 @@
 
     .sidebar {
       width: var(--sidebar-w);
-      background: var(--bg-surface);
+      background: var(--surface-grad);
       border-right: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
@@ -155,19 +163,20 @@
       bottom: 0;
       left: 0;
       z-index: 100;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
     .brand-box {
       padding: 18px;
       border-bottom: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent);
+      background: linear-gradient(120deg, rgba(132, 204, 22, 0.14), rgba(234, 179, 8, 0.08));
+      border-left: 3px solid var(--accent-secondary);
     }
 
     .brand-tag {
       font-family: var(--font-mono);
       font-size: 10px;
-      color: var(--accent);
+      color: var(--accent-secondary);
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
@@ -186,7 +195,7 @@
     }
 
     .theme-dot-btn {
-      background: var(--bg-elevated);
+      background: var(--bg-solid);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       font-family: var(--font-mono);
@@ -225,13 +234,13 @@
     }
 
     .nav-item:hover {
-      background: var(--bg-elevated);
+      background: var(--elevated-grad);
       color: var(--text-primary);
     }
 
     .nav-item.active {
-      background: var(--accent-dim);
-      border-color: var(--accent-border);
+      background: linear-gradient(90deg, var(--accent-dim), var(--lime-dim));
+      border-color: var(--border-strong);
       color: var(--accent);
       font-weight: 600;
     }
@@ -239,7 +248,8 @@
     .nav-key {
       font-family: var(--font-mono);
       font-size: 11px;
-      opacity: 0.75;
+      color: var(--accent-secondary);
+      opacity: 0.85;
     }
 
     .sidebar-footer {
@@ -260,7 +270,7 @@
     .topbar {
       height: 54px;
       border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-base);
+      background: linear-gradient(90deg, rgba(10, 27, 19, 0.92), rgba(20, 52, 37, 0.92));
       padding: 0 20px;
       display: flex;
       align-items: center;
@@ -278,7 +288,7 @@
 
     .menu-toggle {
       display: none;
-      background: var(--bg-surface);
+      background: var(--bg-solid);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       padding: 6px 10px;
@@ -304,21 +314,25 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
+      background: var(--surface-grad);
       margin-bottom: 20px;
     }
 
     .metric-cell {
       padding: 14px 16px;
       border-right: 1px solid var(--border-subtle);
-      position: relative;
     }
 
-    .metric-cell:first-child {
+    .metric-cell:nth-child(1) {
+      border-top: 2px solid var(--accent-secondary);
+    }
+
+    .metric-cell:nth-child(2) {
       border-top: 2px solid var(--accent);
     }
 
-    .metric-cell:last-child {
+    .metric-cell:nth-child(3) {
+      border-top: 2px solid var(--accent-secondary);
       border-right: none;
     }
 
@@ -353,7 +367,7 @@
     }
 
     .filter-select, .search-input {
-      background: var(--bg-surface);
+      background: var(--surface-grad);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       padding: 8px 10px;
@@ -374,13 +388,13 @@
     /* LOG LIST */
     .log-list {
       border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
+      background: var(--surface-grad);
     }
 
     .log-row {
       padding: 14px 16px;
       border-bottom: 1px solid var(--border-subtle);
-      border-left: 2px solid transparent;
+      border-left: 3px solid var(--accent-secondary);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -392,7 +406,7 @@
     }
 
     .log-row:hover {
-      background: var(--bg-elevated);
+      background: var(--elevated-grad);
       border-left-color: var(--accent);
     }
 
@@ -413,9 +427,9 @@
     .cat-tag {
       font-family: var(--font-mono);
       font-size: 10px;
-      padding: 1px 6px;
-      border: 1px solid var(--accent-border);
-      background: var(--accent-dim);
+      padding: 1px 7px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(90deg, var(--accent-dim), var(--lime-dim));
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -424,7 +438,7 @@
     .log-km {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--text-muted);
+      color: var(--accent-secondary);
     }
 
     .log-item-title {
@@ -447,8 +461,8 @@
     .log-cost {
       font-family: var(--font-mono);
       font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .log-actions {
@@ -459,7 +473,7 @@
     }
 
     .btn-mini {
-      background: transparent;
+      background: var(--bg-solid);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       padding: 3px 8px;
@@ -469,7 +483,7 @@
     }
 
     .btn-mini:hover {
-      border-color: var(--text-primary);
+      border-color: var(--accent-secondary);
       color: var(--text-primary);
     }
 
@@ -480,7 +494,7 @@
 
     /* FORMS & PANELS */
     .panel {
-      background: var(--bg-surface);
+      background: var(--surface-grad);
       border: 1px solid var(--border-subtle);
       padding: 20px;
       margin-bottom: 20px;
@@ -494,7 +508,7 @@
       margin-bottom: 16px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--accent);
+      color: var(--accent-secondary);
       font-family: var(--font-mono);
     }
 
@@ -522,7 +536,7 @@
     }
 
     input, select, textarea {
-      background: var(--bg-base);
+      background: var(--bg-solid);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       padding: 10px 12px;
@@ -541,7 +555,7 @@
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
       color: var(--accent-ink);
       border: none;
       padding: 10px 16px;
@@ -576,7 +590,7 @@
     }
 
     .theme-card {
-      background: var(--bg-base);
+      background: var(--bg-solid);
       border: 1px solid var(--border-subtle);
       padding: 12px;
       cursor: pointer;
@@ -636,7 +650,7 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: var(--bg-elevated);
+      background: var(--elevated-grad);
       border: 1px solid var(--accent);
       color: var(--text-primary);
       padding: 10px 16px;
@@ -666,7 +680,7 @@
     }
   </style>
 </head>
-<body data-theme="nika">
+<body data-theme="forest">
 
   <!-- LOCK SCREEN -->
   <div id="lockScreen">
@@ -696,9 +710,9 @@
         <div class="brand-tag">UNIT // HONDA CB150R</div>
         <div class="brand-name">Garage Logbook</div>
         <div class="theme-strip">
-          <button type="button" class="theme-dot-btn active" data-t="nika" onclick="setTheme('nika')">GOLD</button>
-          <button type="button" class="theme-dot-btn" data-t="crimson" onclick="setTheme('crimson')">CRIMSON</button>
-          <button type="button" class="theme-dot-btn" data-t="sky" onclick="setTheme('sky')">SKY</button>
+          <button type="button" class="theme-dot-btn active" data-t="forest" onclick="setTheme('forest')">FOREST</button>
+          <button type="button" class="theme-dot-btn" data-t="emerald-coral" onclick="setTheme('emerald-coral')">CORAL</button>
+          <button type="button" class="theme-dot-btn" data-t="moss-amber" onclick="setTheme('moss-amber')">MOSS</button>
         </div>
       </div>
 
@@ -864,22 +878,22 @@
         <!-- VIEW 4: PENGATURAN & GANTI PIN -->
         <section id="view-pengaturan" class="hidden">
           <div class="panel">
-            <div class="panel-title">Tema Tampilan</div>
+            <div class="panel-title">Tema Gradasi & Aksen</div>
             <div class="theme-grid">
-              <button type="button" class="theme-card active" data-card-t="nika" onclick="setTheme('nika')">
-                <div class="theme-swatch" style="background: linear-gradient(90deg, #111114 60%, #FACC15 60%);"></div>
-                <div class="theme-name">Nika Gold</div>
-                <div class="theme-desc">Charcoal pekat + emas hangat</div>
+              <button type="button" class="theme-card active" data-card-t="forest" onclick="setTheme('forest')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #091812 0%, #143626 55%, #84CC16 80%, #EAB308 100%);"></div>
+                <div class="theme-name">Deep Forest + Brass</div>
+                <div class="theme-desc">Gradasi hijau tua + lime & kuning emas</div>
               </button>
-              <button type="button" class="theme-card" data-card-t="crimson" onclick="setTheme('crimson')">
-                <div class="theme-swatch" style="background: linear-gradient(90deg, #101012 60%, #E11D48 60%);"></div>
-                <div class="theme-name">Crimson Rust</div>
-                <div class="theme-desc">Hitam karbon + merah tegas</div>
+              <button type="button" class="theme-card" data-card-t="emerald-coral" onclick="setTheme('emerald-coral')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #071815 0%, #0E2E27 55%, #2DD4BF 80%, #FB7185 100%);"></div>
+                <div class="theme-name">Emerald + Coral</div>
+                <div class="theme-desc">Gradasi hijau zamrud + toska & coral</div>
               </button>
-              <button type="button" class="theme-card" data-card-t="sky" onclick="setTheme('sky')">
-                <div class="theme-swatch" style="background: linear-gradient(90deg, #0E1522 60%, #38BDF8 60%);"></div>
-                <div class="theme-name">Midnight Sky</div>
-                <div class="theme-desc">Biru malam + aksen langit</div>
+              <button type="button" class="theme-card" data-card-t="moss-amber" onclick="setTheme('moss-amber')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #0E160A 0%, #1D2C13 55%, #A3E635 80%, #F59E0B 100%);"></div>
+                <div class="theme-name">Moss + Amber</div>
+                <div class="theme-desc">Gradasi lumut gelap + lime & amber</div>
               </button>
             </div>
           </div>
@@ -939,7 +953,11 @@
         card.classList.toggle('active', card.dataset.cardT === themeName);
       });
 
-      const metaColors = { nika: '#111114', crimson: '#101012', sky: '#0E1522' };
+      const metaColors = {
+        'forest': '#091812',
+        'emerald-coral': '#071815',
+        'moss-amber': '#0E160A'
+      };
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme && metaColors[themeName]) {
         metaTheme.setAttribute('content', metaColors[themeName]);
@@ -953,7 +971,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('cb_garage_theme') || 'nika';
+      const savedTheme = localStorage.getItem('cb_garage_theme') || 'forest';
       setTheme(savedTheme);
 
       document.getElementById('fTanggal').valueAsDate = new Date();
