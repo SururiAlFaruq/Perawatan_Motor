@@ -2,806 +2,826 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0A1B13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E8EFE4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>CB150R — Garage Logbook</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Reset & base */
-    *, *::before, *::after {
+    /* DEFAULT: SAGE & TERRACOTTA (Light Layered) */
+    :root {
+      --bg-canvas: linear-gradient(145deg, #F3F6F1 0%, #EBF0E8 55%, #F5F2EB 100%);
+      --bg-sidebar: linear-gradient(180deg, #E4ECE0 0%, #DCE6D7 100%);
+      --bg-topbar: rgba(255, 255, 255, 0.88);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAF7;
+      --bg-hover: #F1F6EE;
+      --border-light: #DCE3D7;
+      --border-medium: #C4D0BD;
+      --text-primary: #18221B;
+      --text-secondary: #4B5B50;
+      --text-muted: #76877B;
+      --primary: #15803D;
+      --primary-hover: #166534;
+      --primary-soft: #DCFCE7;
+      --primary-ink: #FFFFFF;
+      --secondary: #C2410C;
+      --secondary-soft: #FFEDD5;
+      --secondary-border: #FDBA74;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --shadow-sm: 0 1px 2px rgba(24, 34, 27, 0.05);
+      --shadow-md: 0 4px 12px rgba(24, 34, 27, 0.07);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-w: 248px;
+    }
+
+    /* TEMA 2: SKY & AMBER */
+    body[data-theme="sky-amber"] {
+      --bg-canvas: linear-gradient(145deg, #F1F5F9 0%, #E8EFF7 55%, #F8F5EE 100%);
+      --bg-sidebar: linear-gradient(180deg, #E2EBF5 0%, #D7E3F0 100%);
+      --bg-topbar: rgba(255, 255, 255, 0.9);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-hover: #EFF6FF;
+      --border-light: #D5E0EC;
+      --border-medium: #B8C8DA;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #748499;
+      --primary: #0369A1;
+      --primary-hover: #075985;
+      --primary-soft: #E0F2FE;
+      --primary-ink: #FFFFFF;
+      --secondary: #B45309;
+      --secondary-soft: #FEF3C7;
+      --secondary-border: #FCD34D;
+    }
+
+    /* TEMA 3: SAND & TEAL */
+    body[data-theme="sand-teal"] {
+      --bg-canvas: linear-gradient(145deg, #F7F4EF 0%, #EFECE4 55%, #EBF3F2 100%);
+      --bg-sidebar: linear-gradient(180deg, #EBE5D9 0%, #E2DBD0 100%);
+      --bg-topbar: rgba(255, 253, 250, 0.9);
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FAF8F5;
+      --bg-hover: #F0FDF9;
+      --border-light: #E2DBD0;
+      --border-medium: #C9BFB0;
+      --text-primary: #1F2421;
+      --text-secondary: #525954;
+      --text-muted: #7D8580;
+      --primary: #0F766E;
+      --primary-hover: #115E59;
+      --primary-soft: #CCFBF1;
+      --primary-ink: #FFFFFF;
+      --secondary: #BE123C;
+      --secondary-soft: #FFE4E6;
+      --secondary-border: #FDA4AF;
+    }
+
+    * {
       box-sizing: border-box;
-    }
-    body {
       margin: 0;
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(155deg, #07120D 0%, #0C2218 48%, #112D20 100%);
-      color: #E5EAD5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      font-size: 15px;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
       line-height: 1.5;
+      min-height: 100vh;
     }
-    a, button {
-      font-family: inherit;
-      font-size: inherit;
-      cursor: pointer;
-      outline-offset: 2px;
-      border: none;
-    }
-    button {
-      background: none;
-      color: inherit;
-    }
-    input, select, textarea, button {
-      border-radius: 6px;
-      border: 1px solid #4E684A;
-      background: #0B2A17;
-      color: #D9E9D9;
-      padding: 10px 14px;
-      font-size: 1rem;
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    input::placeholder, textarea::placeholder {
-      color: #7F987A;
-      opacity: 1;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: #AEDD56;
-      box-shadow: 0 0 8px #AEDD56;
-      background: #122E17;
-      color: #E5EAD5;
-    }
+
     .mono {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
-    .hidden {
-      display: none !important;
-    }
+
+    .hidden { display: none !important; }
 
     /* LOCK SCREEN */
     #lockScreen {
       position: fixed;
       inset: 0;
-      background: linear-gradient(155deg, #07120D 0%, #0C2218 80%, #112D20 100%);
+      background: var(--bg-canvas);
+      z-index: 999;
       display: flex;
-      justify-content: center;
       align-items: center;
-      padding: 36px 20px;
-      z-index: 9999;
-      box-shadow: inset 0 0 100px #091d11cc;
-    }
-    .lock-box {
-      background: #0F2415;
-      border-radius: 12px;
-      padding: 32px 36px;
-      width: 100%;
-      max-width: 360px;
-      box-shadow: 0 6px 16px #0B1F10 AA;
-      border: 1px solid #3A6B32;
-      text-align: center;
-    }
-    .lock-code {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.2em;
-      color: #AEDD56;
-      user-select: none;
-      margin-bottom: 6px;
-    }
-    .lock-title {
-      font-size: 22px;
-      font-weight: 600;
-      color: #DBE8A6;
-      margin-bottom: 28px;
-    }
-    #pinInput {
-      font-size: 1.3rem;
-      letter-spacing: 0.2em;
-      text-align: center;
-      width: 100%;
-      max-width: 180px;
-      margin: 0 auto 26px;
-      background: #0B2E18;
-      border: 2px solid #AEDD56;
-      padding: 14px 0;
-      font-family: 'JetBrains Mono', monospace;
-      border-radius: 10px;
-      color: #E5EAD5;
-    }
-    #pinInput:focus {
-      border-color: #D1E86E;
-      background: #0F341B;
-      box-shadow: 0 0 10px #D1E86EAA;
-    }
-    #btnLogin {
-      background: linear-gradient(135deg, #AEDD56 0%, #7EBB32 100%);
-      color: #0B1A05;
-      font-weight: 700;
-      font-size: 1rem;
-      width: 100%;
-      max-width: 280px;
-      padding: 14px;
-      border-radius: 10px;
-      transition: background-color 0.25s ease;
-      user-select: none;
-    }
-    #btnLogin:disabled {
-      background: #4C7E20;
-      cursor: not-allowed;
-    }
-    #loginError {
-      color: #F87171;
-      font-size: 13px;
-      margin-top: 10px;
-      min-height: 18px;
-      word-wrap: break-word;
+      justify-content: center;
+      padding: 20px;
     }
 
-    /* APP SHELL */
+    .lock-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .lock-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .lock-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lock-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    /* APP SHELL & SIDEBAR */
     .app-shell {
       display: flex;
       min-height: 100vh;
-      background: #0A1B13;
-      overflow-x: hidden;
-    }
-    /* SIDEBAR */
-    .sidebar {
-      width: 240px;
-      background: #113420DD;
-      border-right: 1px solid #2D5125;
-      display: flex;
-      flex-direction: column;
-      padding-top: 20px;
-      position: fixed;
-      top: 0; bottom: 0; left: 0;
-      z-index: 110;
-      transition: transform 0.3s ease;
-    }
-    .sidebar.closed {
-      transform: translateX(-100%);
-    }
-    .sidebar-backdrop {
-      position: fixed;
-      top: 0; bottom: 0; left: 0; right: 0;
-      background: rgba(0,0,0,0.65);
-      z-index: 100;
-      display: none;
-    }
-    .sidebar-backdrop.open {
-      display: block;
-    }
-    .brand-box {
-      padding: 0 28px 18px;
-      border-bottom: 1px solid #2D5125;
-      user-select: none;
-    }
-    .brand-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      color: #8ECF43;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .brand-name {
-      font-weight: 700;
-      font-size: 22px;
-      color: #DDE1BB;
-      letter-spacing: -0.03em;
-    }
-    .theme-strip {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-    .theme-dot-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #0A1B13;
-      border: 2px solid #4E684A;
-      cursor: pointer;
-      transition: border-color 0.3s, box-shadow 0.3s;
-      flex-shrink: 0;
-    }
-    .theme-dot-btn.active,
-    .theme-dot-btn:hover {
-      border-color: #AEDD56;
-      box-shadow: 0 0 8px #AEDD56AA;
-    }
-    /* Nav */
-    .nav-list {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex-grow: 1;
-      padding-left: 16px;
-      padding-right: 16px;
-    }
-    .nav-item {
-      font-size: 15px;
-      font-weight: 600;
-      padding: 14px 18px;
-      border-radius: 10px;
-      color: #B0CCA3CC;
-      background: transparent;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background-color 0.3s, color 0.3s;
-      user-select: none;
-    }
-    .nav-item:hover {
-      background: #285423AA;
-      color: #B6E44C;
-    }
-    .nav-item.active {
-      background: #AEDD56AA;
-      color: #0B1A05;
-      font-weight: 700;
-      box-shadow: 0 0 10px #AEDD56;
-      user-select: none;
-    }
-    .nav-key {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: #8ECF4399;
-      user-select: none;
-    }
-    .sidebar-footer {
-      padding: 16px 26px;
-      font-size: 13px;
-      color: #7B9F54AA;
-      border-top: 1px solid #2D5125;
-      user-select: none;
-    }
-    .btn-mini {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      padding: 7px 12px;
-      background: #0B2E18;
-      border: 1px solid #4E684A;
-      color: #AEDD56;
-      border-radius: 8px;
-      width: 100%;
-      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-      user-select: none;
-    }
-    .btn-mini:hover {
-      background: #264D12;
-      border-color: #C7E96A;
-      color: #EFF7D9;
-    }
-    .btn-mini.del:hover {
-      background: #731B1B;
-      border-color: #F87171;
-      color: #F87171;
     }
 
-    /* MAIN */
-    .main-area {
-      margin-left: 240px;
-      flex-grow: 1;
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(2px);
+      z-index: 90;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-light);
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
-      background: #0A1B13DD;
-      box-shadow: inset 0 0 40px #0F371C;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      transition: transform 0.22s ease;
     }
-    /* Topbar */
-    .topbar {
+
+    .brand-box {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      border: 1px solid var(--secondary-border);
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+    }
+
+    .theme-strip {
       display: flex;
-      justify-content: space-between;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .theme-pill {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border-medium);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-pill:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .theme-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .nav-list {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
       align-items: center;
-      height: 56px;
-      background: #123917E0;
-      padding: 0 28px;
-      border-bottom: 1px solid #2D5125;
-      user-select: none;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--bg-card);
+      border-color: var(--border-light);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-key {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-item.active .nav-key {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-light);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* MAIN AREA */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 58px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-topbar);
+      backdrop-filter: blur(8px);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 6px #0E250EAA;
     }
+
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
+
     .menu-toggle {
-      padding: 8px 14px;
-      border-radius: 8px;
-      background: #0B2E18;
-      border: 1px solid #4E684A;
-      color: #AEDD56;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 13px;
       display: none;
-      user-select: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: 6px;
+      color: var(--text-primary);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .menu-toggle:hover {
-      background: #264D12;
-      border-color: #C7E96A;
-      color: #EFF7D9;
-    }
+
     .page-title {
+      font-size: 15px;
       font-weight: 700;
-      font-size: 18px;
-      color: #EFF7D9;
-      letter-spacing: -0.02em;
-    }
-    .btn-primary {
-      font-weight: 700;
-      font-size: 14px;
-      padding: 10px 20px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #AEDD56 0%, #7EBB32 100%);
-      color: #0B1A05;
-      user-select: none;
-      box-shadow: 0 4px 12px #9BDD52AA;
-      transition: background-color 0.3s;
-      border: none;
-      white-space: nowrap;
-    }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #D4F271 0%, #98C935 100%);
-      box-shadow: 0 6px 18px #BDE847CC;
-    }
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
     }
 
-    /* CONTENT */
     .content-wrap {
-      padding: 28px 32px 40px;
-      max-width: 920px;
+      padding: 24px;
+      max-width: 960px;
       width: 100%;
-      margin: 0 auto;
-      flex-grow: 1;
     }
 
-    /* METRICS */
+    /* METRICS CARDS */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: #123917EE;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #2D5125;
-      margin-bottom: 32px;
-      box-shadow: inset 0 0 20px #0F3718;
+      gap: 14px;
+      margin-bottom: 20px;
     }
+
     .metric-cell {
-      padding: 20px 28px;
-      border-right: 1px solid #2D5125;
-      text-align: center;
-      user-select: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
     }
-    .metric-cell:last-child {
-      border-right: none;
+
+    .metric-cell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
     }
+
+    .metric-cell:nth-child(2)::before {
+      background: var(--secondary);
+    }
+
     .metric-label {
-      font-size: 12px;
-      color: #A3B283CC;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 8px;
+      font-size: 11px;
       font-weight: 600;
-      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
+
     .metric-val {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
+      font-size: 18px;
       font-weight: 700;
-      font-size: 23px;
-      color: #E3ECB3;
-      line-height: 1.2;
+      color: var(--text-primary);
     }
+
     .metric-sub {
       font-size: 12px;
-      color: #B7C98EAA;
-      margin-top: 6px;
-      user-select: none;
+      color: var(--text-secondary);
+      margin-top: 4px;
     }
 
     /* FILTER BAR */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-      justify-content: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
     }
+
     .filter-select, .search-input {
-      border: 1px solid #4E684A;
-      background: #0B2A17;
-      color: #D9E9D9;
-      padding: 12px 16px;
-      font-weight: 500;
-      border-radius: 10px;
-      font-family: 'Inter', sans-serif;
-      min-width: 180px;
-      transition: border-color 0.3s, box-shadow 0.3s;
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: 7px;
+      color: var(--text-primary);
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      outline: none;
+      box-shadow: var(--shadow-sm);
     }
-    .filter-select:focus, .search-input:focus {
-      border-color: #AEDD56;
-      box-shadow: 0 0 10px #AEDD56AA;
-      background: #122E17;
-      color: #E5EAD5;
-    }
+
     .search-input {
-      flex-grow: 1;
-      min-width: 240px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .filter-select:focus, .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     /* LOG LIST */
     .log-list {
-      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
-      box-shadow: 0 4px 14px #0F331000;
-      background: #11391DDD;
-      border: 1px solid #2D5125;
-      user-select: none;
     }
+
     .log-row {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-light);
+      border-left: 3px solid transparent;
       display: flex;
       justify-content: space-between;
-      gap: 18px;
-      padding: 20px 28px;
-      border-bottom: 1px solid #2D5125;
-      transition: background-color 0.3s, border-left-color 0.3s;
-      border-left: 5px solid #66993700;
-      cursor: default;
+      align-items: flex-start;
+      gap: 16px;
+      transition: background-color 0.15s ease, border-left-color 0.15s ease;
     }
+
+    .log-row:last-child {
+      border-bottom: none;
+    }
+
     .log-row:hover {
-      background-color: #26571A;
-      border-left-color: #AEDD56;
+      background: var(--bg-hover);
+      border-left-color: var(--primary);
     }
+
     .log-meta {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 13px;
-      font-family: 'JetBrains Mono', monospace;
-      color: #AFC586;
-      margin-bottom: 6px;
-    }
-    .log-date {
-      padding: 0 2px 1px 4px;
-      border-left: 3px solid #AEDD56AA;
-      user-select: text;
-    }
-    .cat-tag {
-      background: #AEDD56AA;
-      color: #0B1A05;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 20px;
-      text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      user-select: none;
-      box-shadow: 0 0 10px #AEDD56CC;
-    }
-    .log-km {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: #D9E9D9;
-      user-select: text;
-    }
-    .log-item-title {
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.2;
-      color: #EBF4A8;
-      margin-bottom: 4px;
-    }
-    .log-note {
-      font-size: 14px;
-      color: #CFD7AC;
-      font-style: italic;
-      user-select: text;
-    }
-    .log-right {
-      flex-shrink: 0;
-      text-align: right;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      justify-content: space-between;
-    }
-    .log-cost {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 700;
-      color: #AEDD56;
-      user-select: none;
-    }
-    .log-actions {
-      margin-top: 12px;
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-      user-select: none;
-    }
-    .btn-mini {
-      background: #0B2A17;
-      border: 1.5px solid #4E684A;
-      color: #C7D68B;
-      transition: all 0.3s;
-      font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      box-shadow: none;
-    }
-    .btn-mini:hover {
-      color: #EFF7D9;
-      border-color: #AEDD56;
-      background: #1E4711;
-      box-shadow: 0 0 8px #AEDD56AA;
-    }
-    .btn-mini.del:hover {
-      color: #F87171;
-      border-color: #F87171;
-      background: #521414;
-      box-shadow: 0 0 10px #F87171AA;
+      margin-bottom: 5px;
     }
 
-    /* FORM & PANELS */
-    .panel {
-      background: #123917EE;
-      border-radius: 14px;
-      padding: 28px 32px;
-      border: 1px solid #2D5125;
-      box-shadow: inset 0 0 20px #0F3718;
-      margin-bottom: 32px;
-      user-select: none;
+    .log-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
-    .panel-title {
-      font-family: 'JetBrains Mono', monospace;
+
+    .cat-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 600;
-      font-size: 13px;
-      margin-bottom: 22px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #AEDD56CC;
-      user-select: none;
+      letter-spacing: 0.03em;
     }
+
+    .log-km {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .log-item-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .log-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .log-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .log-cost {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .log-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .btn-mini {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      color: var(--text-secondary);
+      padding: 4px 9px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--bg-card);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-mini.del:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* PANELS & FORMS */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      font-family: var(--font-mono);
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px 44px;
+      gap: 16px;
     }
+
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 14px;
     }
+
     .form-group.full {
       grid-column: 1 / -1;
     }
+
     label {
+      font-size: 12.5px;
       font-weight: 600;
-      font-size: 0.9rem;
-      color: #C8DB82;
-      user-select: text;
-    }
-    textarea {
-      min-height: 80px;
-      resize: vertical;
-    }
-    input.mono-input {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    button[type="submit"] {
-      margin-top: 12px;
-      width: fit-content;
-    }
-    .btn-secondary {
-      background: transparent;
-      border: 1px solid #4E684A;
-      color: #B4D06C;
-      font-weight: 600;
-      border-radius: 10px;
-      padding: 11px 20px;
-      transition: all 0.3s;
-      user-select: none;
-    }
-    .btn-secondary:hover {
-      background: #2A4913;
-      border-color: #AEDD56;
-      color: #EAF5B5;
+      color: var(--text-secondary);
     }
 
-    /* THEME SELECTOR */
+    input, select, textarea {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-medium);
+      border-radius: 7px;
+      color: var(--text-primary);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    input.mono-input {
+      font-family: var(--font-mono);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      background: var(--bg-card);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border: none;
+      border-radius: 7px;
+      padding: 10px 18px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-medium);
+      border-radius: 7px;
+      padding: 10px 18px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    /* THEME CARDS */
     .theme-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 12px;
     }
+
     .theme-card {
-      background: #0B2A17;
-      border-radius: 12px;
-      border: 2px solid transparent;
-      padding: 16px 22px;
-      cursor: pointer;
-      color: #AEDD56AA;
-      transition: border-color 0.4s, background-color 0.4s, color 0.4s;
-      user-select: none;
-    }
-    .theme-card.active {
-      border-color: #AEDD56;
-      background: #1E4711;
-      color: #E8F5B8;
-      box-shadow: 0 0 14px #AEDD56AA;
-    }
-    .theme-swatch {
-      height: 26px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
       border-radius: 8px;
-      border: 1.5px solid #4E684A;
-      margin-bottom: 14px;
-      box-shadow: inset 0 0 10px #142B0FAA;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
     }
+
+    .theme-card:hover {
+      border-color: var(--border-medium);
+      background: var(--bg-card);
+    }
+
+    .theme-card.active {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .theme-swatch {
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 10px;
+    }
+
     .theme-name {
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .theme-desc {
       font-size: 13px;
-      opacity: 0.8;
-      margin-top: 4px;
-      user-select: none;
-      font-style: italic;
-      color: #B3CF50;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .theme-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     /* REKAP TABLE */
     .rekap-table {
       width: 100%;
       border-collapse: collapse;
-      user-select: none;
     }
+
     .rekap-table th, .rekap-table td {
-      padding: 12px 16px;
-      border-bottom: 1px solid #2D5125;
-      font-size: 14px;
-      color: #C8DB82;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+      font-size: 13.5px;
     }
+
     .rekap-table th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-weight: 600;
-      color: #AEDD56AA;
-      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 0.05em;
     }
+
     .rekap-table td.num, .rekap-table th.num {
       text-align: right;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
     }
+
     .rekap-table tbody tr:hover {
-      background: #2C5514AA;
-      color: #EFF7D9;
+      background: var(--bg-hover);
     }
 
     /* TOAST */
     #toast {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      padding: 14px 22px;
-      background: #1D4617CC;
-      border: 1.5px solid #AEDD56;
-      border-radius: 14px;
-      color: #EAF5B5;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      bottom: 22px;
+      right: 22px;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: var(--shadow-md);
+      z-index: 1000;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
-      user-select: none;
-      z-index: 1080;
-      box-shadow: 0 0 18px #AEDD56AA;
-      max-width: 320px;
-    }
-    #toast.show {
-      opacity: 1;
-      pointer-events: auto;
+      transition: opacity 0.2s ease;
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 880px) {
-      .sidebar {
-        position: fixed;
-        transform: translateX(-100%);
-        transition: transform 0.35s ease;
-      }
-      .sidebar.open {
-        transform: translateX(0);
-      }
-      .sidebar-backdrop {
-        display: block;
-      }
-      .main-area {
-        margin-left: 0;
-      }
-      .menu-toggle {
-        display: inline-block;
-      }
+    #toast.show { opacity: 1; }
 
-      .metrics-grid, .theme-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-      .filter-bar {
-        justify-content: stretch;
-      }
-      .filter-select, .search-input {
-        min-width: auto;
-        width: 100%;
-      }
-      .log-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-        border-left: 5px solid #AEDD56AA !important;
-      }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main-area { margin-left: 0; }
+      .menu-toggle { display: inline-block; }
+      .content-wrap { padding: 16px; }
+      .topbar { padding: 0 16px; }
+      .metrics-grid, .theme-grid, .form-grid { grid-template-columns: 1fr; }
+      .log-row { flex-direction: column; gap: 10px; }
       .log-right {
         width: 100%;
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border-light);
       }
+      .log-actions { margin-top: 0; }
     }
   </style>
 </head>
-<body data-theme="forest">
+<body data-theme="sage">
 
   <!-- LOCK SCREEN -->
   <div id="lockScreen">
-    <div class="lock-box" role="dialog" aria-labelledby="lockTitle" aria-describedby="lockDesc">
-      <div class="lock-code" aria-hidden="true">GARAGE LOGBOOK // AUTH</div>
-      <h1 id="lockTitle" class="lock-title">CB150R Maintenance</h1>
-      <form id="loginForm" novalidate autocomplete="off">
-        <input type="password" id="pinInput" class="mono" placeholder="••••" inputmode="numeric" required aria-label="Masukkan PIN Akses" maxlength="10" />
-        <button type="submit" id="btnLogin" class="btn-primary">Buka Logbook</button>
-        <div id="loginError" role="alert" aria-live="assertive"></div>
+    <div class="lock-box">
+      <div class="lock-header">
+        <div class="lock-code">GARAGE LOGBOOK // AUTH</div>
+        <div class="lock-title">CB150R Maintenance</div>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="pinInput">Masukkan PIN Akses</label>
+          <input type="password" id="pinInput" class="mono-input" placeholder="••••" inputmode="numeric" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn-primary" id="btnLogin" style="width: 100%;">Buka Logbook</button>
+        <div id="loginError" style="color: var(--danger); font-size: 12px; margin-top: 10px; word-break: break-word;"></div>
       </form>
     </div>
   </div>
 
   <!-- APP SHELL -->
-  <div class="app-shell hidden" id="appShell" role="main" aria-live="polite" aria-atomic="true">
-    <div tabindex="-1" class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
       <div class="brand-box">
-        <div class="brand-tag">UNIT // HONDA CB150R</div>
+        <span class="brand-tag">UNIT // HONDA CB150R</span>
         <div class="brand-name">Garage Logbook</div>
-        <div class="theme-strip" role="list">
-          <button type="button" class="theme-dot-btn active" data-t="forest" aria-pressed="true" title="Tema Forest" onclick="setTheme('forest')" role="listitem"></button>
-          <button type="button" class="theme-dot-btn" data-t="emerald-coral" aria-pressed="false" title="Tema Emerald Coral" onclick="setTheme('emerald-coral')" role="listitem"></button>
-          <button type="button" class="theme-dot-btn" data-t="moss-amber" aria-pressed="false" title="Tema Moss Amber" onclick="setTheme('moss-amber')" role="listitem"></button>
+        <div class="theme-strip">
+          <button type="button" class="theme-pill active" data-t="sage" onclick="setTheme('sage')">SAGE</button>
+          <button type="button" class="theme-pill" data-t="sky-amber" onclick="setTheme('sky-amber')">SKY</button>
+          <button type="button" class="theme-pill" data-t="sand-teal" onclick="setTheme('sand-teal')">SAND</button>
         </div>
       </div>
-      <nav class="nav-list" role="navigation" aria-label="Menu aplikasi">
-        <button class="nav-item active" data-view="riwayat" aria-current="page" onclick="switchView('riwayat')">
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="riwayat" onclick="switchView('riwayat')">
           <span>Riwayat Servis</span>
           <span class="nav-key">01</span>
         </button>
@@ -818,53 +838,54 @@
           <span class="nav-key">04</span>
         </button>
       </nav>
+
       <div class="sidebar-footer">
-        <button class="btn-mini" onclick="logout()">Kunci Aplikasi</button>
-        <div style="margin-top:8px; font-size:13px; opacity: 0.5;">Log pribadi • 2023–2026</div>
+        <button class="btn-mini" style="width: 100%; margin-bottom: 8px;" onclick="logout()">Kunci Aplikasi</button>
+        <div>Log pribadi • 2023–2026</div>
       </div>
     </aside>
 
-    <!-- MAIN AREA -->
-    <section class="main-area">
+    <!-- MAIN CONTENT -->
+    <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button aria-label="Toggle menu sidebar" class="menu-toggle" onclick="toggleSidebar(true)">MENU</button>
+          <button class="menu-toggle" onclick="toggleSidebar(true)">MENU</button>
           <div class="page-title" id="topbarTitle">Riwayat Servis</div>
         </div>
-        <button class="btn-primary" aria-label="Tambah catatan servis baru" onclick="openFormNew()">+ Catat</button>
+        <button class="btn-primary" style="padding: 7px 14px; font-size: 12.5px;" onclick="openFormNew()">+ Catat Servis</button>
       </header>
 
-      <main class="content-wrap" id="mainContent" tabindex="0">
+      <main class="content-wrap">
 
         <!-- VIEW 1: RIWAYAT SERVIS -->
-        <section id="view-riwayat" aria-live="polite" aria-atomic="true">
-          <div class="metrics-grid" role="region" aria-label="Statistik Servis Terakhir">
-            <div class="metric-cell" tabindex="0">
+        <section id="view-riwayat">
+          <div class="metrics-grid">
+            <div class="metric-cell">
               <div class="metric-label">Oli Terakhir</div>
               <div class="metric-val" id="statOliDate">-</div>
               <div class="metric-sub" id="statOliKm">Belum ada data KM</div>
             </div>
-            <div class="metric-cell" tabindex="0">
+            <div class="metric-cell">
               <div class="metric-label">Odometer Terakhir</div>
               <div class="metric-val" id="statLastKm">-</div>
               <div class="metric-sub" id="statTargetOli">Target ganti: -</div>
             </div>
-            <div class="metric-cell" tabindex="0">
+            <div class="metric-cell">
               <div class="metric-label">Total Biaya (Filter)</div>
               <div class="metric-val" id="statFilteredCost">Rp 0</div>
               <div class="metric-sub" id="statFilteredCount">0 catatan</div>
             </div>
           </div>
 
-          <div class="filter-bar" role="search" aria-label="Filter dan pencarian catatan servis">
-            <select id="filterTahun" class="filter-select" onchange="renderLogs()" aria-label="Filter berdasarkan tahun catatan">
+          <div class="filter-bar">
+            <select id="filterTahun" class="filter-select" onchange="renderLogs()">
               <option value="ALL">Semua Tahun</option>
               <option value="2026">2026</option>
               <option value="2025">2025</option>
               <option value="2024">2024</option>
               <option value="2023">2023</option>
             </select>
-            <select id="filterKategori" class="filter-select" onchange="renderLogs()" aria-label="Filter berdasarkan kategori servis">
+            <select id="filterKategori" class="filter-select" onchange="renderLogs()">
               <option value="ALL">Semua Kategori</option>
               <option value="Oli">Oli</option>
               <option value="Servis Rutin">Servis Rutin</option>
@@ -873,29 +894,27 @@
               <option value="Ban & Rantai">Ban & Rantai</option>
               <option value="Lainnya">Lainnya</option>
             </select>
-            <input type="search" id="searchInput" class="search-input" placeholder="Cari item..." oninput="renderLogs()" aria-label="Cari catatan servis" spellcheck="false" />
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari item (misal: SPX 1, kampas, busi)..." oninput="renderLogs()" />
           </div>
 
-          <div id="loadingBox" class="panel mono" style="text-align: center; color: #7F987A;">
-            Memuat data dari Google Sheets...
-          </div>
+          <div id="loadingBox" class="panel mono" style="text-align: center; color: var(--text-secondary);">Memuat data dari Google Sheets...</div>
           <div id="logList" class="log-list hidden"></div>
         </section>
 
         <!-- VIEW 2: FORM TAMBAH / EDIT SERVIS -->
-        <section id="view-tambah" class="hidden" aria-label="Form catat atau edit servis">
+        <section id="view-tambah" class="hidden">
           <div class="panel">
-            <h2 class="panel-title" id="formTitle">Catat Servis / Perawatan Baru</h2>
-            <form id="serviceForm" novalidate autocomplete="off">
+            <div class="panel-title" id="formTitle">Catat Servis / Perawatan Baru</div>
+            <form id="serviceForm">
               <input type="hidden" id="editId" />
               <div class="form-grid">
                 <div class="form-group">
                   <label for="fTanggal">Tanggal (Bisa mundur ke 2023) *</label>
-                  <input type="date" id="fTanggal" required aria-required="true" />
+                  <input type="date" id="fTanggal" class="mono-input" required />
                 </div>
                 <div class="form-group">
                   <label for="fKategori">Kategori *</label>
-                  <select id="fKategori" required aria-required="true">
+                  <select id="fKategori" required>
                     <option value="Oli">Oli</option>
                     <option value="Servis Rutin">Servis Rutin</option>
                     <option value="Kaki-kaki & Rem">Kaki-kaki & Rem</option>
@@ -906,23 +925,22 @@
                 </div>
                 <div class="form-group full">
                   <label for="fItem">Item / Pekerjaan *</label>
-                  <input type="text" id="fItem" placeholder="Contoh: Ganti Oli AHM SPX 1 1.2L" required aria-required="true" />
+                  <input type="text" id="fItem" placeholder="Contoh: Ganti Oli AHM SPX 1 1.2L" required />
                 </div>
                 <div class="form-group">
                   <label for="fOdometer">Odometer / KM (Opsional)</label>
-                  <input type="text" id="fOdometer" class="mono-input" inputmode="numeric" placeholder="Contoh: 45.200" oninput="formatNumberInput(this)" aria-describedby="fOdometerDesc" />
-                  <small id="fOdometerDesc" style="color:#799B59; font-size:12px;">Gunakan angka tanpa titik/huruf</small>
+                  <input type="text" id="fOdometer" class="mono-input" inputmode="numeric" placeholder="Contoh: 45.200" oninput="formatNumberInput(this)" />
                 </div>
                 <div class="form-group">
                   <label for="fBiaya">Biaya (Rp) *</label>
-                  <input type="text" id="fBiaya" class="mono-input" inputmode="numeric" placeholder="Contoh: 65.000" required aria-required="true" oninput="formatNumberInput(this)" />
+                  <input type="text" id="fBiaya" class="mono-input" inputmode="numeric" placeholder="Contoh: 65.000" required oninput="formatNumberInput(this)" />
                 </div>
                 <div class="form-group full">
                   <label for="fCatatan">Catatan / Bengkel / Merk Part (Opsional)</label>
                   <textarea id="fCatatan" rows="3" placeholder="Misal: Bengkel AHASS / beli part ori, kondisi rantai mulai kendor..."></textarea>
                 </div>
               </div>
-              <div style="display: flex; gap: 16px; margin-top: 24px;">
+              <div style="display: flex; gap: 10px; margin-top: 8px;">
                 <button type="submit" class="btn-primary" id="btnSaveLog">Simpan Catatan</button>
                 <button type="button" class="btn-secondary" onclick="switchView('riwayat')">Batal</button>
               </div>
@@ -931,11 +949,10 @@
         </section>
 
         <!-- VIEW 3: REKAP BIAYA -->
-        <section id="view-rekap" class="hidden" aria-label="Rekap pengeluaran">
-          <div class="panel" aria-live="polite" aria-atomic="true">
-            <h2 class="panel-title">Rekap Pengeluaran per Tahun</h2>
-            <table class="rekap-table" aria-describedby="rekapTahunDesc">
-              <caption id="rekapTahunDesc">Rekap jumlah servis dan total biaya per tahun</caption>
+        <section id="view-rekap" class="hidden">
+          <div class="panel">
+            <div class="panel-title">Rekap Pengeluaran per Tahun</div>
+            <table class="rekap-table">
               <thead>
                 <tr>
                   <th>Tahun</th>
@@ -947,10 +964,9 @@
             </table>
           </div>
 
-          <div class="panel" aria-live="polite" aria-atomic="true">
-            <h2 class="panel-title">Rekap Pengeluaran per Kategori (Semua Tahun)</h2>
-            <table class="rekap-table" aria-describedby="rekapKategoriDesc">
-              <caption id="rekapKategoriDesc">Rekap frekuensi dan total biaya per kategori servis</caption>
+          <div class="panel">
+            <div class="panel-title">Rekap Pengeluaran per Kategori (Semua Tahun)</div>
+            <table class="rekap-table">
               <thead>
                 <tr>
                   <th>Kategori</th>
@@ -964,53 +980,53 @@
         </section>
 
         <!-- VIEW 4: PENGATURAN & GANTI PIN -->
-        <section id="view-pengaturan" class="hidden" aria-label="Pengaturan aplikasi dan keamanan">
+        <section id="view-pengaturan" class="hidden">
           <div class="panel">
-            <h2 class="panel-title">Tema Gradasi & Aksen</h2>
-            <div class="theme-grid" role="list" aria-label="Pilihan tema aplikasi">
-              <button type="button" class="theme-card active" data-card-t="forest" onclick="setTheme('forest')" role="listitem" aria-pressed="true" tabindex="0" aria-label="Tema Deep Forest + Brass">
-                <div class="theme-swatch" style="background: linear-gradient(90deg, #091812 0%, #143626 55%, #84CC16 80%, #EAB308 100%);"></div>
-                <div class="theme-name">Deep Forest + Brass</div>
-                <div class="theme-desc">Gradasi hijau tua + lime & kuning emas</div>
+            <div class="panel-title">Tema Tampilan Terang</div>
+            <div class="theme-grid">
+              <button type="button" class="theme-card active" data-card-t="sage" onclick="setTheme('sage')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #E4ECE0 0%, #F4F6F0 45%, #15803D 75%, #C2410C 100%);"></div>
+                <div class="theme-name">Sage & Terracotta</div>
+                <div class="theme-desc">Hijau sage lembut, putih bersih & aksen bata</div>
               </button>
-              <button type="button" class="theme-card" data-card-t="emerald-coral" onclick="setTheme('emerald-coral')" role="listitem" aria-pressed="false" tabindex="0" aria-label="Tema Emerald + Coral">
-                <div class="theme-swatch" style="background: linear-gradient(90deg, #071815 0%, #0E2E27 55%, #2DD4BF 80%, #FB7185 100%);"></div>
-                <div class="theme-name">Emerald + Coral</div>
-                <div class="theme-desc">Gradasi hijau zamrud + toska & coral</div>
+              <button type="button" class="theme-card" data-card-t="sky-amber" onclick="setTheme('sky-amber')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #E2EBF5 0%, #F1F5F9 45%, #0369A1 75%, #B45309 100%);"></div>
+                <div class="theme-name">Sky & Amber</div>
+                <div class="theme-desc">Biru langit kalem, putih & aksen amber</div>
               </button>
-              <button type="button" class="theme-card" data-card-t="moss-amber" onclick="setTheme('moss-amber')" role="listitem" aria-pressed="false" tabindex="0" aria-label="Tema Moss + Amber">
-                <div class="theme-swatch" style="background: linear-gradient(90deg, #0E160A 0%, #1D2C13 55%, #A3E635 80%, #F59E0B 100%);"></div>
-                <div class="theme-name">Moss + Amber</div>
-                <div class="theme-desc">Gradasi lumut gelap + lime & amber</div>
+              <button type="button" class="theme-card" data-card-t="sand-teal" onclick="setTheme('sand-teal')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #EBE5D9 0%, #F7F4EF 45%, #0F766E 75%, #BE123C 100%);"></div>
+                <div class="theme-name">Sand & Teal</div>
+                <div class="theme-desc">Krem hangat, hijau teal & aksen crimson</div>
               </button>
             </div>
           </div>
 
           <div class="panel">
-            <h2 class="panel-title">Ganti PIN / Password Aplikasi</h2>
-            <form id="changePinForm" novalidate autocomplete="off">
+            <div class="panel-title">Ganti PIN / Password Aplikasi</div>
+            <form id="changePinForm">
               <div class="form-group">
                 <label for="oldPin">PIN Lama</label>
-                <input type="password" id="oldPin" class="mono-input" inputmode="numeric" required aria-required="true" />
+                <input type="password" id="oldPin" class="mono-input" inputmode="numeric" required />
               </div>
               <div class="form-group">
                 <label for="newPin">PIN Baru (Minimal 4 digit/karakter)</label>
-                <input type="password" id="newPin" class="mono-input" inputmode="numeric" required aria-required="true" minlength="4" />
+                <input type="password" id="newPin" class="mono-input" inputmode="numeric" required />
               </div>
               <div class="form-group">
                 <label for="confirmPin">Ulangi PIN Baru</label>
-                <input type="password" id="confirmPin" class="mono-input" inputmode="numeric" required aria-required="true" minlength="4" />
+                <input type="password" id="confirmPin" class="mono-input" inputmode="numeric" required />
               </div>
               <button type="submit" class="btn-primary" id="btnChangePin">Update PIN</button>
             </form>
           </div>
 
           <div class="panel">
-            <h2 class="panel-title">Target Interval Ganti Oli</h2>
-            <form id="intervalForm" novalidate>
+            <div class="panel-title">Target Interval Ganti Oli</div>
+            <form id="intervalForm">
               <div class="form-group">
                 <label for="oliIntervalInput">Batas Jarak Ganti Oli (KM)</label>
-                <input type="number" id="oliIntervalInput" class="mono-input" value="2000" min="500" step="100" required aria-required="true" />
+                <input type="number" id="oliIntervalInput" class="mono-input" value="2000" min="500" step="100" required />
               </div>
               <button type="submit" class="btn-primary" id="btnSaveInterval">Simpan Interval</button>
             </form>
@@ -1018,12 +1034,11 @@
         </section>
 
       </main>
-    </section>
+    </div>
   </div>
 
-  <div id="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+  <div id="toast"></div>
 
-  <!-- SCRIPT -->
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbw47ix_i6t0xEnhMmj4g_9N9V919Xw3vh3Tq41OTlTK7OyF3bZfwj4tQVzdloyilvWr/exec';
 
@@ -1031,78 +1046,63 @@
     let allLogs = [];
     let oliIntervalKm = 2000;
 
-    // THEMES CONFIG
-    const themeColors = {
-      'forest': '#0A1B13',
-      'emerald-coral': '#071815',
-      'moss-amber': '#0E160A'
-    };
-
-    // Set Theme function
     function setTheme(themeName) {
       document.body.setAttribute('data-theme', themeName);
-      localStorage.setItem('cb_garage_theme', themeName);
+      localStorage.setItem('cb_garage_theme_light', themeName);
 
-      document.querySelectorAll('.theme-dot-btn, .theme-card').forEach(el => {
-        const t = el.dataset.t || el.dataset.cardT;
-        const active = t === themeName;
-        el.classList.toggle('active', active);
-        el.setAttribute('aria-pressed', active ? 'true' : 'false');
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.t === themeName);
+      });
+      document.querySelectorAll('.theme-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.cardT === themeName);
       });
 
-      // Set meta theme color for mobile browser UI
+      const metaColors = {
+        'sage': '#E8EFE4',
+        'sky-amber': '#E2EBF5',
+        'sand-teal': '#EBE5D9'
+      };
       const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme && themeColors[themeName]) {
-        metaTheme.setAttribute('content', themeColors[themeName]);
+      if (metaTheme && metaColors[themeName]) {
+        metaTheme.setAttribute('content', metaColors[themeName]);
       }
     }
 
-    // Service worker registration
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // DOM Loaded initialization
     window.addEventListener('DOMContentLoaded', () => {
-      const savedTheme = localStorage.getItem('cb_garage_theme') || 'forest';
+      const savedTheme = localStorage.getItem('cb_garage_theme_light') || 'sage';
       setTheme(savedTheme);
 
       document.getElementById('fTanggal').valueAsDate = new Date();
-
       if (currentPin) {
         unlockAndLoad(currentPin, true);
       }
     });
 
-    // Toast notification helper
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(t.timeout);
-      t.timeout = setTimeout(() => t.classList.remove('show'), 3100);
+      t.timeout = setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    // Sidebar toggle for small screens
     function toggleSidebar(open) {
-      const sidebar = document.getElementById('sidebar');
-      const backdrop = document.getElementById('sidebarBackdrop');
-      sidebar.classList.toggle('open', open);
-      backdrop.classList.toggle('open', open);
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarBackdrop').classList.toggle('open', open);
     }
 
-    // Switch main view
-    function switchView(view) {
+    function switchView(viewName) {
       ['riwayat', 'tambah', 'rekap', 'pengaturan'].forEach(v => {
-        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
       });
       document.querySelectorAll('.nav-item').forEach(btn => {
-        const isActive = btn.dataset.view === view;
-        btn.classList.toggle('active', isActive);
-        if (isActive) btn.setAttribute('aria-current', 'page');
-        else btn.removeAttribute('aria-current');
+        btn.classList.toggle('active', btn.dataset.view === viewName);
       });
 
       const titles = {
@@ -1111,15 +1111,12 @@
         rekap: 'Rekap Biaya Perawatan',
         pengaturan: 'Pengaturan & Keamanan'
       };
-      document.getElementById('topbarTitle').textContent = titles[view] || 'Garage Logbook';
-
+      document.getElementById('topbarTitle').textContent = titles[viewName] || 'Garage Logbook';
       toggleSidebar(false);
 
-      if (view === 'rekap') renderRekap();
-      if (view === 'riwayat') renderLogs();
+      if (viewName === 'rekap') renderRekap();
     }
 
-    // Open form for new record
     function openFormNew() {
       document.getElementById('serviceForm').reset();
       document.getElementById('editId').value = '';
@@ -1129,31 +1126,32 @@
       switchView('tambah');
     }
 
-    // Format number inputs (remove non digit, add thousands separator)
     function formatNumberInput(el) {
       const raw = el.value.replace(/\D/g, '');
       el.value = raw ? Number(raw).toLocaleString('id-ID') : '';
     }
+
     function parseFormattedNumber(str) {
       if (!str) return '';
-      const cleaned = str.replace(/[^\d]/g, '');
-      return cleaned ? Number(cleaned) : '';
+      const clean = String(str).replace(/\D/g, '');
+      return clean ? Number(clean) : '';
     }
+
     function formatRupiah(num) {
       return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
     }
+
     function formatKm(num) {
       return Number(num).toLocaleString('id-ID') + ' KM';
     }
 
-    // API get helper
     async function apiGet(paramsObj) {
       const qs = new URLSearchParams(paramsObj).toString();
       const res = await fetch(API_URL + '?' + qs, { method: 'GET' });
       const text = await res.text();
       return JSON.parse(text);
     }
-    // API post helper
+
     async function apiPost(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -1164,38 +1162,40 @@
       return JSON.parse(text);
     }
 
-    // LOGIN FORM HANDLER
-    document.getElementById('loginForm').addEventListener('submit', async e => {
+    // LOGIN
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const pin = document.getElementById('pinInput').value.trim();
-      if (!pin) return;
       await unlockAndLoad(pin, false);
     });
+
     async function unlockAndLoad(pin, silent) {
       const btn = document.getElementById('btnLogin');
       const errBox = document.getElementById('loginError');
+
       if (!silent) {
         btn.disabled = true;
         btn.textContent = 'Menghubungkan...';
         errBox.textContent = '';
       }
+
       try {
-        const res = await apiGet({ action: 'getAll', pin });
+        const res = await apiGet({ action: 'getAll', pin: pin });
         if (res.status === 'ok') {
           currentPin = pin;
           sessionStorage.setItem('cb_garage_pin', pin);
+
           allLogs = res.data || [];
           oliIntervalKm = res.oliInterval || 2000;
           document.getElementById('oliIntervalInput').value = oliIntervalKm;
+
           document.getElementById('lockScreen').classList.add('hidden');
           document.getElementById('appShell').classList.remove('hidden');
           document.getElementById('loadingBox').classList.add('hidden');
           document.getElementById('logList').classList.remove('hidden');
+
           updateTopStats();
           renderLogs();
-          switchView('riwayat');
-          if (!silent) showToast('Berhasil masuk!');
-          setTimeout(() => document.getElementById('mainContent').focus(), 300);
         } else {
           sessionStorage.removeItem('cb_garage_pin');
           if (!silent) errBox.textContent = res.message || 'PIN salah.';
@@ -1207,7 +1207,7 @@
         btn.textContent = 'Buka Logbook';
       }
     }
-    // Logout
+
     function logout() {
       sessionStorage.removeItem('cb_garage_pin');
       currentPin = '';
@@ -1216,7 +1216,6 @@
       document.getElementById('lockScreen').classList.remove('hidden');
     }
 
-    // Update top metric stats
     function updateTopStats() {
       const oliLogs = allLogs.filter(x => x.kategori === 'Oli');
       if (oliLogs.length > 0) {
@@ -1247,18 +1246,17 @@
       }
     }
 
-    // Render logs according to filters
     function renderLogs() {
       const yearFilter = document.getElementById('filterTahun').value;
       const catFilter = document.getElementById('filterKategori').value;
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
 
-      // Add dynamic year options if new found
       const yearSelect = document.getElementById('filterTahun');
       const existingYears = Array.from(yearSelect.options).map(o => o.value);
       allLogs.forEach(log => {
         const y = log.tanggal.substring(0, 4);
         if (y && !existingYears.includes(y)) {
+          existingYears.push(y);
           const opt = document.createElement('option');
           opt.value = y;
           opt.textContent = y;
@@ -1282,12 +1280,12 @@
 
       const container = document.getElementById('logList');
       if (filtered.length === 0) {
-        container.innerHTML = '<div style="padding: 32px; text-align: center; color: #7F987A;">Belum ada catatan yang cocok dengan filter.</div>';
+        container.innerHTML = '<div style="padding: 32px; text-align: center; color: var(--text-muted);">Belum ada catatan yang cocok dengan filter.</div>';
         return;
       }
 
       container.innerHTML = filtered.map(log => `
-        <div class="log-row" tabindex="0" aria-label="Catatan servis tanggal ${log.tanggal}, kategori ${log.kategori}, biaya ${formatRupiah(log.biaya)}">
+        <div class="log-row">
           <div>
             <div class="log-meta">
               <span class="log-date">${log.tanggal}</span>
@@ -1300,8 +1298,8 @@
           <div class="log-right">
             <div class="log-cost">${formatRupiah(log.biaya)}</div>
             <div class="log-actions">
-              <button class="btn-mini" aria-label="Edit catatan tanggal ${log.tanggal}" onclick="editLog('${log.id}')">Edit</button>
-              <button class="btn-mini del" aria-label="Hapus catatan tanggal ${log.tanggal}" onclick="removeLog('${log.id}')">Hapus</button>
+              <button class="btn-mini" onclick="editLog('${log.id}')">Edit</button>
+              <button class="btn-mini del" onclick="removeLog('${log.id}')">Hapus</button>
             </div>
           </div>
         </div>
@@ -1313,12 +1311,11 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+        .replace(/"/g, '&quot;');
     }
 
-    // Save or update log on form submit
-    document.getElementById('serviceForm').addEventListener('submit', async e => {
+    // SIMPAN / UPDATE LOG
+    document.getElementById('serviceForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btnSaveLog');
       btn.disabled = true;
@@ -1342,7 +1339,6 @@
           showToast(res.message);
           await unlockAndLoad(currentPin, true);
           switchView('riwayat');
-          setTimeout(() => document.getElementById('mainContent').focus(), 300);
         } else {
           showToast('Error: ' + (res.message || 'Gagal menyimpan'));
         }
@@ -1354,7 +1350,6 @@
       }
     });
 
-    // Edit log by id
     function editLog(id) {
       const log = allLogs.find(x => x.id === id);
       if (!log) return;
@@ -1370,10 +1365,8 @@
       document.getElementById('formTitle').textContent = 'Edit Catatan Servis';
       document.getElementById('btnSaveLog').textContent = 'Simpan Perubahan';
       switchView('tambah');
-      setTimeout(() => document.getElementById('fItem').focus(), 300);
     }
 
-    // Remove log by id with confirmation
     async function removeLog(id) {
       if (!confirm('Hapus catatan servis ini secara permanen?')) return;
       showToast('Menghapus data...');
@@ -1390,7 +1383,7 @@
       }
     }
 
-    // Render Rekapitulasi biaya
+    // REKAP BIAYA
     function renderRekap() {
       const byYear = {};
       const byCat = {};
@@ -1416,7 +1409,7 @@
               <td class="num">${formatRupiah(byYear[y].total)}</td>
             </tr>
           `).join('')
-        : '<tr><td colspan="3" style="color:#7F987A">Belum ada data</td></tr>';
+        : '<tr><td colspan="3" style="color:var(--text-muted)">Belum ada data</td></tr>';
 
       const cats = Object.keys(byCat).sort((a, b) => byCat[b].total - byCat[a].total);
       document.getElementById('rekapKategoriBody').innerHTML = cats.length
@@ -1427,11 +1420,11 @@
               <td class="num">${formatRupiah(byCat[c].total)}</td>
             </tr>
           `).join('')
-        : '<tr><td colspan="3" style="color:#7F987A">Belum ada data</td></tr>';
+        : '<tr><td colspan="3" style="color:var(--text-muted)">Belum ada data</td></tr>';
     }
 
-    // Change PIN form
-    document.getElementById('changePinForm').addEventListener('submit', async e => {
+    // GANTI PIN
+    document.getElementById('changePinForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const oldPin = document.getElementById('oldPin').value.trim();
       const newPin = document.getElementById('newPin').value.trim();
@@ -1468,17 +1461,16 @@
       }
     });
 
-    // Save interval oli
-    document.getElementById('intervalForm').addEventListener('submit', async e => {
+    // SIMPAN INTERVAL OLI
+    document.getElementById('intervalForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const interval = Number(document.getElementById('oliIntervalInput').value);
       if (isNaN(interval) || interval < 500) {
-        showToast('Interval harus minimal 500 KM');
+        showToast('Interval minimal 500 KM');
         return;
       }
       const btn = document.getElementById('btnSaveInterval');
       btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
 
       try {
         const res = await apiPost({ action: 'updateInterval', pin: currentPin, interval });
@@ -1493,7 +1485,6 @@
         showToast('Error: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Simpan Interval';
       }
     });
   </script>
