@@ -868,28 +868,21 @@
       return Number(num).toLocaleString('id-ID') + ' KM';
     }
 
-    async function apiCall(payload) {
-      const formBody = new URLSearchParams();
-      for (const key in payload) {
-        if (payload[key] !== undefined && payload[key] !== null) {
-          formBody.append(
-            key,
-            typeof payload[key] === 'object' ? JSON.stringify(payload[key]) : String(payload[key])
-          );
-        }
-      }
+    async function apiGet(paramsObj) {
+      const qs = new URLSearchParams(paramsObj).toString();
+      const res = await fetch(API_URL + '?' + qs, { method: 'GET' });
+      const text = await res.text();
+      return JSON.parse(text);
+    }
 
+    async function apiPost(payload) {
       const res = await fetch(API_URL, {
         method: 'POST',
-        body: formBody
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
       });
-
       const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch (e) {
-        throw new Error('Respons server tidak valid (Pastikan deployment Apps Script diset ke Anyone & versi terbaru)');
-      }
+      return JSON.parse(text);
     }
 
     // LOGIN
@@ -910,7 +903,7 @@
       }
 
       try {
-        const res = await apiCall({ action: 'getAll', pin: pin });
+        const res = await apiGet({ action: 'getAll', pin: pin });
         if (res.status === 'ok') {
           currentPin = pin;
           sessionStorage.setItem('cb_garage_pin', pin);
@@ -1064,7 +1057,7 @@
 
       const action = editId ? 'update' : 'add';
       try {
-        const res = await apiCall({ action, pin: currentPin, data: payloadData });
+        const res = await apiPost({ action, pin: currentPin, data: payloadData });
         if (res.status === 'ok') {
           showToast(res.message);
           await unlockAndLoad(currentPin, true);
@@ -1101,7 +1094,7 @@
       if (!confirm('Hapus catatan servis ini secara permanen?')) return;
       showToast('Menghapus data...');
       try {
-        const res = await apiCall({ action: 'delete', pin: currentPin, id });
+        const res = await apiPost({ action: 'delete', pin: currentPin, id });
         if (res.status === 'ok') {
           showToast('Catatan dihapus');
           await unlockAndLoad(currentPin, true);
@@ -1170,7 +1163,7 @@
       btn.textContent = 'MEMPROSES...';
 
       try {
-        const res = await apiCall({ action: 'changePin', oldPin, newPin });
+        const res = await apiPost({ action: 'changePin', oldPin, newPin });
         if (res.status === 'ok') {
           currentPin = newPin;
           sessionStorage.setItem('cb_garage_pin', newPin);
@@ -1195,7 +1188,7 @@
       btn.disabled = true;
 
       try {
-        const res = await apiCall({ action: 'updateInterval', pin: currentPin, interval });
+        const res = await apiPost({ action: 'updateInterval', pin: currentPin, interval });
         if (res.status === 'ok') {
           oliIntervalKm = interval;
           updateTopStats();
