@@ -1,0 +1,21 @@
+{
+  "name": "CB150R Garage Logbook",
+  "short_name": "CB150R Log",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121214",
+  "theme_color": "#121214",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23121214'/><rect x='8' y='8' width='84' height='84' fill='none' stroke='%23EAB308' stroke-width='6'/><text x='50' y='62' font-family='monospace' font-weight='bold' font-size='34' fill='%23F4F4F6' text-anchor='middle'>CB</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23121214'/><rect x='8' y='8' width='84' height='84' fill='none' stroke='%23EAB308' stroke-width='6'/><text x='50' y='62' font-family='monospace' font-weight='bold' font-size='34' fill='%23F4F4F6' text-anchor='middle'>CB</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

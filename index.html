@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121214" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CB150R — Garage Logbook</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #121214;
+      --bg-surface: #1A1A1E;
+      --bg-elevated: #222227;
+      --border-subtle: #2C2C32;
+      --border-strong: #3E3E46;
+      --text-primary: #F4F4F6;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #EAB308;
+      --accent-dim: rgba(234, 179, 8, 0.12);
+      --danger: #EF4444;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-w: 230px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden { display: none !important; }
+
+    /* LOCK SCREEN */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-base);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 28px 24px;
+    }
+
+    .lock-header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .lock-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lock-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    /* SHELL & LEFT SIDEBAR */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 90;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-box {
+      padding: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--accent-dim);
+      border-color: rgba(234, 179, 8, 0.35);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-key {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 54px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-base);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .page-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .content-wrap {
+      padding: 20px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    /* METRICS STRIP */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      margin-bottom: 20px;
+    }
+
+    .metric-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .filter-select, .search-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .filter-select:focus, .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* LOG LIST */
+    .log-list {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .log-row {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .log-row:last-child {
+      border-bottom: none;
+    }
+
+    .log-row:hover {
+      background: var(--bg-elevated);
+    }
+
+    .log-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .log-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .cat-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 6px;
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .log-km {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .log-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .log-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .log-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .log-cost {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .log-actions {
+      margin-top: 6px;
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .btn-mini {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .btn-mini.del:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* FORMS & PANELS */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    input, select, textarea {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+    }
+
+    input.mono-input {
+      font-family: var(--font-mono);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #121214;
+      border: none;
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* REKAP TABLE */
+    .rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .rekap-table th, .rekap-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .rekap-table th {
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .rekap-table td.num, .rekap-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    /* TOAST */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    #toast.show { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main-area { margin-left: 0; }
+      .menu-toggle { display: inline-block; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .metric-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .metric-cell:last-child { border-bottom: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen">
+    <div class="lock-box">
+      <div class="lock-header">
+        <div class="lock-code">GARAGE LOGBOOK // AUTH</div>
+        <div class="lock-title">CB150R Maintenance</div>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="pinInput">Masukkan PIN Akses</label>
+          <input type="password" id="pinInput" class="mono-input" placeholder="••••" inputmode="numeric" required autocomplete="off" />
+        </div>
+        <button type="submit" class="btn-primary" id="btnLogin" style="width: 100%;">BUKA LOGBOOK</button>
+        <div id="loginError" style="color: var(--danger); font-size: 12px; margin-top: 10px; word-break: break-word;"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <div class="brand-tag">UNIT // HONDA CB150R</div>
+        <div class="brand-name">Garage Logbook</div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="riwayat" onclick="switchView('riwayat')">
+          <span>Riwayat Servis</span>
+          <span class="nav-key">01</span>
+        </button>
+        <button class="nav-item" data-view="tambah" onclick="openFormNew()">
+          <span>+ Catat Servis</span>
+          <span class="nav-key">02</span>
+        </button>
+        <button class="nav-item" data-view="rekap" onclick="switchView('rekap')">
+          <span>Rekap Biaya</span>
+          <span class="nav-key">03</span>
+        </button>
+        <button class="nav-item" data-view="pengaturan" onclick="switchView('pengaturan')">
+          <span>Pengaturan & PIN</span>
+          <span class="nav-key">04</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-mini" style="width: 100%; margin-bottom: 8px;" onclick="logout()">KUNCI APLIKASI</button>
+        <div>Log pribadi • 2023–2026</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar(true)">MENU</button>
+          <div class="page-title" id="topbarTitle">Riwayat Servis</div>
+        </div>
+        <button class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="openFormNew()">+ CATAT</button>
+      </header>
+
+      <main class="content-wrap">
+
+        <!-- VIEW 1: RIWAYAT SERVIS -->
+        <section id="view-riwayat">
+          <div class="metrics-grid">
+            <div class="metric-cell">
+              <div class="metric-label">Oli Terakhir</div>
+              <div class="metric-val" id="statOliDate">-</div>
+              <div class="metric-sub" id="statOliKm">Belum ada data KM</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Odometer Terakhir</div>
+              <div class="metric-val" id="statLastKm">-</div>
+              <div class="metric-sub" id="statTargetOli">Target ganti: -</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label">Total Biaya (Filter)</div>
+              <div class="metric-val" id="statFilteredCost">Rp 0</div>
+              <div class="metric-sub" id="statFilteredCount">0 catatan</div>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <select id="filterTahun" class="filter-select" onchange="renderLogs()">
+              <option value="ALL">Semua Tahun</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+            <select id="filterKategori" class="filter-select" onchange="renderLogs()">
+              <option value="ALL">Semua Kategori</option>
+              <option value="Oli">Oli</option>
+              <option value="Servis Rutin">Servis Rutin</option>
+              <option value="Kaki-kaki & Rem">Kaki-kaki & Rem</option>
+              <option value="Mesin & Kelistrikan">Mesin & Kelistrikan</option>
+              <option value="Ban & Rantai">Ban & Rantai</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari item (misal: SPX 1, kampas, busi)..." oninput="renderLogs()" />
+          </div>
+
+          <div id="loadingBox" class="panel mono" style="text-align: center; color: var(--text-secondary);">Memuat data dari Google Sheets...</div>
+          <div id="logList" class="log-list hidden"></div>
+        </section>
+
+        <!-- VIEW 2: FORM TAMBAH / EDIT SERVIS -->
+        <section id="view-tambah" class="hidden">
+          <div class="panel">
+            <div class="panel-title" id="formTitle">Catat Servis / Perawatan Baru</div>
+            <form id="serviceForm">
+              <input type="hidden" id="editId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="fTanggal">Tanggal (Bisa mundur ke 2023) *</label>
+                  <input type="date" id="fTanggal" class="mono-input" required />
+                </div>
+                <div class="form-group">
+                  <label for="fKategori">Kategori *</label>
+                  <select id="fKategori" required>
+                    <option value="Oli">Oli</option>
+                    <option value="Servis Rutin">Servis Rutin</option>
+                    <option value="Kaki-kaki & Rem">Kaki-kaki & Rem</option>
+                    <option value="Ban & Rantai">Ban & Rantai</option>
+                    <option value="Mesin & Kelistrikan">Mesin & Kelistrikan</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="fItem">Item / Pekerjaan *</label>
+                  <input type="text" id="fItem" placeholder="Contoh: Ganti Oli AHM SPX 1 1.2L" required />
+                </div>
+                <div class="form-group">
+                  <label for="fOdometer">Odometer / KM (Opsional)</label>
+                  <input type="text" id="fOdometer" class="mono-input" inputmode="numeric" placeholder="Contoh: 45.200" oninput="formatNumberInput(this)" />
+                </div>
+                <div class="form-group">
+                  <label for="fBiaya">Biaya (Rp) *</label>
+                  <input type="text" id="fBiaya" class="mono-input" inputmode="numeric" placeholder="Contoh: 65.000" required oninput="formatNumberInput(this)" />
+                </div>
+                <div class="form-group full">
+                  <label for="fCatatan">Catatan / Bengkel / Merk Part (Opsional)</label>
+                  <textarea id="fCatatan" rows="3" placeholder="Misal: Bengkel AHASS / beli part ori, kondisi rantai mulai kendor..."></textarea>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 8px;">
+                <button type="submit" class="btn-primary" id="btnSaveLog">SIMPAN CATATAN</button>
+                <button type="button" class="btn-secondary" onclick="switchView('riwayat')">BATAL</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 3: REKAP BIAYA -->
+        <section id="view-rekap" class="hidden">
+          <div class="panel">
+            <div class="panel-title">Rekap Pengeluaran per Tahun</div>
+            <table class="rekap-table">
+              <thead>
+                <tr>
+                  <th>Tahun</th>
+                  <th class="num">Jumlah Servis</th>
+                  <th class="num">Total Biaya</th>
+                </tr>
+              </thead>
+              <tbody id="rekapTahunBody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Rekap Pengeluaran per Kategori (Semua Tahun)</div>
+            <table class="rekap-table">
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th class="num">Frekuensi</th>
+                  <th class="num">Total Biaya</th>
+                </tr>
+              </thead>
+              <tbody id="rekapKategoriBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 4: PENGATURAN & GANTI PIN -->
+        <section id="view-pengaturan" class="hidden">
+          <div class="panel">
+            <div class="panel-title">Ganti PIN / Password Aplikasi</div>
+            <form id="changePinForm">
+              <div class="form-group">
+                <label for="oldPin">PIN Lama</label>
+                <input type="password" id="oldPin" class="mono-input" inputmode="numeric" required />
+              </div>
+              <div class="form-group">
+                <label for="newPin">PIN Baru (Minimal 4 digit/karakter)</label>
+                <input type="password" id="newPin" class="mono-input" inputmode="numeric" required />
+              </div>
+              <div class="form-group">
+                <label for="confirmPin">Ulangi PIN Baru</label>
+                <input type="password" id="confirmPin" class="mono-input" inputmode="numeric" required />
+              </div>
+              <button type="submit" class="btn-primary" id="btnChangePin">UPDATE PIN</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Target Interval Ganti Oli</div>
+            <form id="intervalForm">
+              <div class="form-group">
+                <label for="oliIntervalInput">Batas Jarak Ganti Oli (KM)</label>
+                <input type="number" id="oliIntervalInput" class="mono-input" value="2000" min="500" step="100" required />
+              </div>
+              <button type="submit" class="btn-primary" id="btnSaveInterval">SIMPAN INTERVAL</button>
+            </form>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbw47ix_i6t0xEnhMmj4g_9N9V919Xw3vh3Tq41OTlTK7OyF3bZfwj4tQVzdloyilvWr/exec';
+
+    let currentPin = sessionStorage.getItem('cb_garage_pin') || '';
+    let allLogs = [];
+    let oliIntervalKm = 2000;
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('fTanggal').valueAsDate = new Date();
+      if (currentPin) {
+        unlockAndLoad(currentPin, true);
+      }
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarBackdrop').classList.toggle('open', open);
+    }
+
+    function switchView(viewName) {
+      ['riwayat', 'tambah', 'rekap', 'pengaturan'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+
+      const titles = {
+        riwayat: 'Riwayat Servis',
+        tambah: 'Input Catatan Servis',
+        rekap: 'Rekap Biaya Perawatan',
+        pengaturan: 'Pengaturan & Keamanan'
+      };
+      document.getElementById('topbarTitle').textContent = titles[viewName] || 'Garage Logbook';
+      toggleSidebar(false);
+
+      if (viewName === 'rekap') renderRekap();
+    }
+
+    function openFormNew() {
+      document.getElementById('serviceForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('fTanggal').valueAsDate = new Date();
+      document.getElementById('formTitle').textContent = 'Catat Servis / Perawatan Baru';
+      document.getElementById('btnSaveLog').textContent = 'SIMPAN CATATAN';
+      switchView('tambah');
+    }
+
+    function formatNumberInput(el) {
+      const raw = el.value.replace(/\D/g, '');
+      el.value = raw ? Number(raw).toLocaleString('id-ID') : '';
+    }
+
+    function parseFormattedNumber(str) {
+      if (!str) return '';
+      const clean = String(str).replace(/\D/g, '');
+      return clean ? Number(clean) : '';
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function formatKm(num) {
+      return Number(num).toLocaleString('id-ID') + ' KM';
+    }
+
+    async function apiCall(payload) {
+      const formBody = new URLSearchParams();
+      for (const key in payload) {
+        if (payload[key] !== undefined && payload[key] !== null) {
+          formBody.append(
+            key,
+            typeof payload[key] === 'object' ? JSON.stringify(payload[key]) : String(payload[key])
+          );
+        }
+      }
+
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: formBody
+      });
+
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('Respons server tidak valid (Pastikan deployment Apps Script diset ke Anyone & versi terbaru)');
+      }
+    }
+
+    // LOGIN
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('pinInput').value.trim();
+      await unlockAndLoad(pin, false);
+    });
+
+    async function unlockAndLoad(pin, silent) {
+      const btn = document.getElementById('btnLogin');
+      const errBox = document.getElementById('loginError');
+
+      if (!silent) {
+        btn.disabled = true;
+        btn.textContent = 'MENGHUBUNGKAN...';
+        errBox.textContent = '';
+      }
+
+      try {
+        const res = await apiCall({ action: 'getAll', pin: pin });
+        if (res.status === 'ok') {
+          currentPin = pin;
+          sessionStorage.setItem('cb_garage_pin', pin);
+
+          allLogs = res.data || [];
+          oliIntervalKm = res.oliInterval || 2000;
+          document.getElementById('oliIntervalInput').value = oliIntervalKm;
+
+          document.getElementById('lockScreen').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          document.getElementById('loadingBox').classList.add('hidden');
+          document.getElementById('logList').classList.remove('hidden');
+
+          updateTopStats();
+          renderLogs();
+        } else {
+          sessionStorage.removeItem('cb_garage_pin');
+          if (!silent) errBox.textContent = res.message || 'PIN salah.';
+        }
+      } catch (err) {
+        if (!silent) errBox.textContent = 'Koneksi gagal: ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'BUKA LOGBOOK';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('cb_garage_pin');
+      currentPin = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+    }
+
+    function updateTopStats() {
+      const oliLogs = allLogs.filter(x => x.kategori === 'Oli');
+      if (oliLogs.length > 0) {
+        const lastOli = oliLogs[0];
+        document.getElementById('statOliDate').textContent = lastOli.tanggal;
+        document.getElementById('statOliKm').textContent = lastOli.odometer
+          ? 'Pada ' + formatKm(lastOli.odometer)
+          : lastOli.item;
+
+        if (lastOli.odometer) {
+          document.getElementById('statTargetOli').textContent =
+            'Ganti lagi di ' + formatKm(lastOli.odometer + oliIntervalKm);
+        } else {
+          document.getElementById('statTargetOli').textContent = 'Interval: +' + formatKm(oliIntervalKm);
+        }
+      } else {
+        document.getElementById('statOliDate').textContent = '-';
+        document.getElementById('statOliKm').textContent = 'Belum ada catatan oli';
+        document.getElementById('statTargetOli').textContent = '-';
+      }
+
+      const withKm = allLogs.filter(x => x.odometer !== null && x.odometer > 0);
+      if (withKm.length > 0) {
+        const maxKm = Math.max(...withKm.map(x => x.odometer));
+        document.getElementById('statLastKm').textContent = formatKm(maxKm);
+      } else {
+        document.getElementById('statLastKm').textContent = '-';
+      }
+    }
+
+    function renderLogs() {
+      const yearFilter = document.getElementById('filterTahun').value;
+      const catFilter = document.getElementById('filterKategori').value;
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const yearSelect = document.getElementById('filterTahun');
+      const existingYears = Array.from(yearSelect.options).map(o => o.value);
+      allLogs.forEach(log => {
+        const y = log.tanggal.substring(0, 4);
+        if (y && !existingYears.includes(y)) {
+          existingYears.push(y);
+          const opt = document.createElement('option');
+          opt.value = y;
+          opt.textContent = y;
+          yearSelect.appendChild(opt);
+        }
+      });
+
+      const filtered = allLogs.filter(log => {
+        const matchYear = yearFilter === 'ALL' || log.tanggal.startsWith(yearFilter);
+        const matchCat = catFilter === 'ALL' || log.kategori === catFilter;
+        const matchQuery = !q ||
+          log.item.toLowerCase().includes(q) ||
+          log.catatan.toLowerCase().includes(q) ||
+          log.kategori.toLowerCase().includes(q);
+        return matchYear && matchCat && matchQuery;
+      });
+
+      const totalCost = filtered.reduce((sum, item) => sum + Number(item.biaya || 0), 0);
+      document.getElementById('statFilteredCost').textContent = formatRupiah(totalCost);
+      document.getElementById('statFilteredCount').textContent = filtered.length + ' catatan ditampilkan';
+
+      const container = document.getElementById('logList');
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="padding: 28px; text-align: center; color: var(--text-muted);">Belum ada catatan yang cocok dengan filter.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(log => `
+        <div class="log-row">
+          <div>
+            <div class="log-meta">
+              <span class="log-date">${log.tanggal}</span>
+              <span class="cat-tag">${escapeHtml(log.kategori)}</span>
+              ${log.odometer ? `<span class="log-km">• ${formatKm(log.odometer)}</span>` : ''}
+            </div>
+            <div class="log-item-title">${escapeHtml(log.item)}</div>
+            ${log.catatan ? `<div class="log-note">${escapeHtml(log.catatan)}</div>` : ''}
+          </div>
+          <div class="log-right">
+            <div class="log-cost">${formatRupiah(log.biaya)}</div>
+            <div class="log-actions">
+              <button class="btn-mini" onclick="editLog('${log.id}')">EDIT</button>
+              <button class="btn-mini del" onclick="removeLog('${log.id}')">HAPUS</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // SIMPAN / UPDATE LOG
+    document.getElementById('serviceForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSaveLog');
+      btn.disabled = true;
+      btn.textContent = 'MENYIMPAN...';
+
+      const editId = document.getElementById('editId').value;
+      const payloadData = {
+        id: editId,
+        tanggal: document.getElementById('fTanggal').value,
+        kategori: document.getElementById('fKategori').value,
+        item: document.getElementById('fItem').value.trim(),
+        odometer: parseFormattedNumber(document.getElementById('fOdometer').value),
+        biaya: parseFormattedNumber(document.getElementById('fBiaya').value) || 0,
+        catatan: document.getElementById('fCatatan').value.trim()
+      };
+
+      const action = editId ? 'update' : 'add';
+      try {
+        const res = await apiCall({ action, pin: currentPin, data: payloadData });
+        if (res.status === 'ok') {
+          showToast(res.message);
+          await unlockAndLoad(currentPin, true);
+          switchView('riwayat');
+        } else {
+          showToast('Error: ' + (res.message || 'Gagal menyimpan'));
+        }
+      } catch (err) {
+        showToast('Error koneksi: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'SIMPAN CATATAN';
+      }
+    });
+
+    function editLog(id) {
+      const log = allLogs.find(x => x.id === id);
+      if (!log) return;
+
+      document.getElementById('editId').value = log.id;
+      document.getElementById('fTanggal').value = log.tanggal;
+      document.getElementById('fKategori').value = log.kategori;
+      document.getElementById('fItem').value = log.item;
+      document.getElementById('fOdometer').value = log.odometer ? Number(log.odometer).toLocaleString('id-ID') : '';
+      document.getElementById('fBiaya').value = log.biaya ? Number(log.biaya).toLocaleString('id-ID') : '0';
+      document.getElementById('fCatatan').value = log.catatan || '';
+
+      document.getElementById('formTitle').textContent = 'Edit Catatan Servis';
+      document.getElementById('btnSaveLog').textContent = 'SIMPAN PERUBAHAN';
+      switchView('tambah');
+    }
+
+    async function removeLog(id) {
+      if (!confirm('Hapus catatan servis ini secara permanen?')) return;
+      showToast('Menghapus data...');
+      try {
+        const res = await apiCall({ action: 'delete', pin: currentPin, id });
+        if (res.status === 'ok') {
+          showToast('Catatan dihapus');
+          await unlockAndLoad(currentPin, true);
+        } else {
+          showToast('Gagal menghapus: ' + res.message);
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    }
+
+    // REKAP BIAYA
+    function renderRekap() {
+      const byYear = {};
+      const byCat = {};
+
+      allLogs.forEach(log => {
+        const y = log.tanggal.substring(0, 4) || 'Lainnya';
+        if (!byYear[y]) byYear[y] = { count: 0, total: 0 };
+        byYear[y].count++;
+        byYear[y].total += Number(log.biaya || 0);
+
+        const c = log.kategori || 'Lainnya';
+        if (!byCat[c]) byCat[c] = { count: 0, total: 0 };
+        byCat[c].count++;
+        byCat[c].total += Number(log.biaya || 0);
+      });
+
+      const years = Object.keys(byYear).sort((a, b) => b.localeCompare(a));
+      document.getElementById('rekapTahunBody').innerHTML = years.length
+        ? years.map(y => `
+            <tr>
+              <td class="mono">${y}</td>
+              <td class="num">${byYear[y].count}x</td>
+              <td class="num">${formatRupiah(byYear[y].total)}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="3" style="color:var(--text-muted)">Belum ada data</td></tr>';
+
+      const cats = Object.keys(byCat).sort((a, b) => byCat[b].total - byCat[a].total);
+      document.getElementById('rekapKategoriBody').innerHTML = cats.length
+        ? cats.map(c => `
+            <tr>
+              <td>${escapeHtml(c)}</td>
+              <td class="num">${byCat[c].count}x</td>
+              <td class="num">${formatRupiah(byCat[c].total)}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="3" style="color:var(--text-muted)">Belum ada data</td></tr>';
+    }
+
+    // GANTI PIN
+    document.getElementById('changePinForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const oldPin = document.getElementById('oldPin').value.trim();
+      const newPin = document.getElementById('newPin').value.trim();
+      const confirmPin = document.getElementById('confirmPin').value.trim();
+
+      if (newPin !== confirmPin) {
+        showToast('Konfirmasi PIN baru tidak cocok!');
+        return;
+      }
+
+      const btn = document.getElementById('btnChangePin');
+      btn.disabled = true;
+      btn.textContent = 'MEMPROSES...';
+
+      try {
+        const res = await apiCall({ action: 'changePin', oldPin, newPin });
+        if (res.status === 'ok') {
+          currentPin = newPin;
+          sessionStorage.setItem('cb_garage_pin', newPin);
+          document.getElementById('changePinForm').reset();
+          showToast('PIN berhasil diganti!');
+        } else {
+          showToast(res.message || 'Gagal mengganti PIN');
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'UPDATE PIN';
+      }
+    });
+
+    // SIMPAN INTERVAL OLI
+    document.getElementById('intervalForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const interval = Number(document.getElementById('oliIntervalInput').value);
+      const btn = document.getElementById('btnSaveInterval');
+      btn.disabled = true;
+
+      try {
+        const res = await apiCall({ action: 'updateInterval', pin: currentPin, interval });
+        if (res.status === 'ok') {
+          oliIntervalKm = interval;
+          updateTopStats();
+          showToast('Target interval oli disimpan');
+        } else {
+          showToast(res.message || 'Gagal menyimpan');
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
