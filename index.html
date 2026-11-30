@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#121214" />
+  <meta name="theme-color" content="#111114" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>CB150R — Garage Logbook</title>
@@ -12,21 +12,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* DEFAULT: NIKA GOLD */
     :root {
-      --bg-base: #121214;
-      --bg-surface: #1A1A1E;
-      --bg-elevated: #222227;
-      --border-subtle: #2C2C32;
-      --border-strong: #3E3E46;
-      --text-primary: #F4F4F6;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
-      --accent: #EAB308;
-      --accent-dim: rgba(234, 179, 8, 0.12);
+      --bg-base: #111114;
+      --bg-surface: #18181C;
+      --bg-elevated: #212127;
+      --border-subtle: #2B2B33;
+      --border-strong: #3F3F4B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #B4B4BE;
+      --text-muted: #787884;
+      --accent: #FACC15;
+      --accent-ink: #111114;
+      --accent-dim: rgba(250, 204, 21, 0.12);
+      --accent-border: rgba(250, 204, 21, 0.4);
       --danger: #EF4444;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --sidebar-w: 230px;
+      --sidebar-w: 235px;
+    }
+
+    /* TEMA 2: CRIMSON RUST */
+    body[data-theme="crimson"] {
+      --bg-base: #101012;
+      --bg-surface: #17171B;
+      --bg-elevated: #202026;
+      --border-subtle: #2C2C34;
+      --border-strong: #42424E;
+      --text-primary: #F4F4F6;
+      --text-secondary: #B2B2BC;
+      --text-muted: #767682;
+      --accent: #E11D48;
+      --accent-ink: #FFFFFF;
+      --accent-dim: rgba(225, 29, 72, 0.14);
+      --accent-border: rgba(225, 29, 72, 0.45);
+    }
+
+    /* TEMA 3: MIDNIGHT SKY */
+    body[data-theme="sky"] {
+      --bg-base: #0E1522;
+      --bg-surface: #141E30;
+      --bg-elevated: #1B2840;
+      --border-subtle: #263754;
+      --border-strong: #374F78;
+      --text-primary: #F1F5F9;
+      --text-secondary: #A5B8D4;
+      --text-muted: #6C82A3;
+      --accent: #38BDF8;
+      --accent-ink: #0A1220;
+      --accent-dim: rgba(56, 189, 248, 0.13);
+      --accent-border: rgba(56, 189, 248, 0.42);
     }
 
     * {
@@ -43,6 +78,7 @@
       font-size: 14px;
       line-height: 1.5;
       min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .mono {
@@ -66,14 +102,15 @@
 
     .lock-box {
       width: 100%;
-      max-width: 340px;
+      max-width: 344px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      padding: 28px 24px;
+      border-top: 3px solid var(--accent);
+      padding: 26px 22px;
     }
 
     .lock-header {
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px dashed var(--border-subtle);
       padding-bottom: 14px;
       margin-bottom: 20px;
     }
@@ -87,7 +124,7 @@
     }
 
     .lock-title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       margin-top: 4px;
       letter-spacing: -0.02em;
@@ -118,12 +155,13 @@
       bottom: 0;
       left: 0;
       z-index: 100;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .brand-box {
       padding: 18px;
       border-bottom: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent);
     }
 
     .brand-tag {
@@ -139,6 +177,28 @@
       font-weight: 700;
       letter-spacing: -0.01em;
       margin-top: 2px;
+    }
+
+    .theme-strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .theme-dot-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      cursor: pointer;
+    }
+
+    .theme-dot-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
     }
 
     .nav-list {
@@ -171,7 +231,7 @@
 
     .nav-item.active {
       background: var(--accent-dim);
-      border-color: rgba(234, 179, 8, 0.35);
+      border-color: var(--accent-border);
       color: var(--accent);
       font-weight: 600;
     }
@@ -179,7 +239,7 @@
     .nav-key {
       font-family: var(--font-mono);
       font-size: 11px;
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     .sidebar-footer {
@@ -251,6 +311,11 @@
     .metric-cell {
       padding: 14px 16px;
       border-right: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .metric-cell:first-child {
+      border-top: 2px solid var(--accent);
     }
 
     .metric-cell:last-child {
@@ -315,6 +380,7 @@
     .log-row {
       padding: 14px 16px;
       border-bottom: 1px solid var(--border-subtle);
+      border-left: 2px solid transparent;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -327,6 +393,7 @@
 
     .log-row:hover {
       background: var(--bg-elevated);
+      border-left-color: var(--accent);
     }
 
     .log-meta {
@@ -347,7 +414,8 @@
       font-family: var(--font-mono);
       font-size: 10px;
       padding: 1px 6px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-dim);
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -419,14 +487,15 @@
     }
 
     .panel-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       border-bottom: 1px solid var(--border-subtle);
       padding-bottom: 12px;
       margin-bottom: 16px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-family: var(--font-mono);
     }
 
     .form-grid {
@@ -473,7 +542,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #121214;
+      color: var(--accent-ink);
       border: none;
       padding: 10px 16px;
       font-family: var(--font-sans);
@@ -497,6 +566,44 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+    }
+
+    /* THEME SELECTOR CARDS */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .theme-card {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .theme-card.active {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .theme-swatch {
+      height: 18px;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 8px;
+    }
+
+    .theme-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .theme-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     /* REKAP TABLE */
@@ -549,7 +656,7 @@
       .sidebar-backdrop.open { display: block; }
       .main-area { margin-left: 0; }
       .menu-toggle { display: inline-block; }
-      .metrics-grid { grid-template-columns: 1fr; }
+      .metrics-grid, .theme-grid { grid-template-columns: 1fr; }
       .metric-cell {
         border-right: none;
         border-bottom: 1px solid var(--border-subtle);
@@ -559,7 +666,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="nika">
 
   <!-- LOCK SCREEN -->
   <div id="lockScreen">
@@ -588,6 +695,11 @@
       <div class="brand-box">
         <div class="brand-tag">UNIT // HONDA CB150R</div>
         <div class="brand-name">Garage Logbook</div>
+        <div class="theme-strip">
+          <button type="button" class="theme-dot-btn active" data-t="nika" onclick="setTheme('nika')">GOLD</button>
+          <button type="button" class="theme-dot-btn" data-t="crimson" onclick="setTheme('crimson')">CRIMSON</button>
+          <button type="button" class="theme-dot-btn" data-t="sky" onclick="setTheme('sky')">SKY</button>
+        </div>
       </div>
 
       <nav class="nav-list">
@@ -752,6 +864,27 @@
         <!-- VIEW 4: PENGATURAN & GANTI PIN -->
         <section id="view-pengaturan" class="hidden">
           <div class="panel">
+            <div class="panel-title">Tema Tampilan</div>
+            <div class="theme-grid">
+              <button type="button" class="theme-card active" data-card-t="nika" onclick="setTheme('nika')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #111114 60%, #FACC15 60%);"></div>
+                <div class="theme-name">Nika Gold</div>
+                <div class="theme-desc">Charcoal pekat + emas hangat</div>
+              </button>
+              <button type="button" class="theme-card" data-card-t="crimson" onclick="setTheme('crimson')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #101012 60%, #E11D48 60%);"></div>
+                <div class="theme-name">Crimson Rust</div>
+                <div class="theme-desc">Hitam karbon + merah tegas</div>
+              </button>
+              <button type="button" class="theme-card" data-card-t="sky" onclick="setTheme('sky')">
+                <div class="theme-swatch" style="background: linear-gradient(90deg, #0E1522 60%, #38BDF8 60%);"></div>
+                <div class="theme-name">Midnight Sky</div>
+                <div class="theme-desc">Biru malam + aksen langit</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
             <div class="panel-title">Ganti PIN / Password Aplikasi</div>
             <form id="changePinForm">
               <div class="form-group">
@@ -795,6 +928,24 @@
     let allLogs = [];
     let oliIntervalKm = 2000;
 
+    function setTheme(themeName) {
+      document.body.setAttribute('data-theme', themeName);
+      localStorage.setItem('cb_garage_theme', themeName);
+
+      document.querySelectorAll('.theme-dot-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.t === themeName);
+      });
+      document.querySelectorAll('.theme-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.cardT === themeName);
+      });
+
+      const metaColors = { nika: '#111114', crimson: '#101012', sky: '#0E1522' };
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme && metaColors[themeName]) {
+        metaTheme.setAttribute('content', metaColors[themeName]);
+      }
+    }
+
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -802,6 +953,9 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('cb_garage_theme') || 'nika';
+      setTheme(savedTheme);
+
       document.getElementById('fTanggal').valueAsDate = new Date();
       if (currentPin) {
         unlockAndLoad(currentPin, true);
